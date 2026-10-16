@@ -10,7 +10,7 @@ const root = process.cwd();
 const app = readFileSync(path.join(root, "src/App.tsx"), "utf8");
 
 // Pages techniques / privées / sans valeur SEO
-const EXCLUDE = new Set(["/recherche", "/tests", "/article-template-example"]);
+const EXCLUDE = new Set(["/recherche", "/article-template-example"]);
 
 // Composant -> fichier source
 const imports = {};
