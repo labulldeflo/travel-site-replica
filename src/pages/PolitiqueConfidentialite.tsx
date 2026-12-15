@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { openConsentPreferences } from "@/lib/consent";
 
 const PolitiqueConfidentialite = () => {
   return (
@@ -32,13 +33,13 @@ const PolitiqueConfidentialite = () => {
                 un lien d'affiliation.
               </p>
               <p>
-                Vous pouvez à tout moment désactiver les cookies dans les paramètres de votre navigateur.
+                Vous pouvez refuser ou retirer votre accord à tout moment grâce au bouton ci-dessous. Votre choix est mémorisé pendant six mois.
               </p>
 
+              <button type="button" onClick={openConsentPreferences} className="underline text-ocean">Modifier mes préférences de confidentialité</button>
               <h2 className="text-2xl font-elegant font-bold text-foreground mt-10 mb-4">Outils d'analyse</h2>
               <p>
-                Ce site peut utiliser des outils d'analyse de trafic anonymisés pour comprendre comment les visiteurs
-                utilisent le site et améliorer l'expérience utilisateur.
+                Avec votre consentement, Google Analytics et Vercel Analytics sont utilisés pour mesurer l’audience et améliorer le site. Ces services peuvent traiter des données de navigation. La publicité AdSense reste désactivée tant que son dispositif de consentement n’a pas été validé.
               </p>
 
               <h2 className="text-2xl font-elegant font-bold text-foreground mt-10 mb-4">Vos droits</h2>

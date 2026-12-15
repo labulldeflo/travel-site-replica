@@ -4,13 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
     <!-- Preconnect to third-party domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
 
     <!-- Hero image preloaded via eager loading in Hero component -->
 
@@ -24,23 +22,6 @@
     <meta name="impact-site-verification" value="6e492f3a-ae0d-409a-a37b-0326a0c5ed6a" />
     <!-- canonical, description, OG & Twitter tags managed by SEO component -->
 
-    <!-- Google Analytics chargé après le rendu -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-
-      window.addEventListener('load', function () {
-        var script = document.createElement('script');
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-LESCLW87FV";
-        script.async = true;
-        document.head.appendChild(script);
-
-        gtag('js', new Date());
-        gtag('config', 'G-LESCLW87FV', {
-          anonymize_ip: true
-        });
-      });
-    </script>
 
     <!-- Critical inline CSS for above-the-fold -->
     <style>
@@ -58,14 +39,5 @@
       <p>Guides complets, itinéraires et conseils pratiques pour préparer vos voyages à travers le monde.</p>
     </noscript>
     <div id="root"></div>
-    <script>
-      window.addEventListener('load', function () {
-        var ad = document.createElement('script');
-        ad.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4646585897888857";
-        ad.async = true;
-        ad.crossOrigin = "anonymous";
-        document.body.appendChild(ad);
-      });
-    </script>
   </body>
 </html>

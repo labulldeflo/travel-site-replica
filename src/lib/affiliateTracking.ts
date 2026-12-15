@@ -9,11 +9,9 @@ export type AffiliateClickEvent = {
   position: 'inline' | 'sidebar' | 'footer' | 'comparison-table' | 'recommendation';
 };
 
-const isTrackingAllowed = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  const consent = localStorage.getItem('cslm_cookie_consent');
-  return consent === 'accepted';
-};
+import { readConsent } from '@/lib/consent';
+
+const isTrackingAllowed = (): boolean => readConsent() === 'accepted';
 
 const gtagEvent = (eventName: string, params: Record<string, string | number>) => {
   if (!isTrackingAllowed()) return;

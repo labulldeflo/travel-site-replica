@@ -1,5 +1,6 @@
 import { Instagram, Facebook, Youtube, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { openConsentPreferences } from '@/lib/consent';
 
 const Footer = () => {
   return (
@@ -79,6 +80,7 @@ const Footer = () => {
                 <Link to="/mentions-legales" className="hover:text-white transition-colors">Mentions légales</Link>
                 <Link to="/politique-confidentialite" className="hover:text-white transition-colors">Confidentialité</Link>
                 <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
+                <button type="button" onClick={openConsentPreferences} className="hover:text-white transition-colors">Préférences de confidentialité</button>
               </div>
             </div>
           </div>

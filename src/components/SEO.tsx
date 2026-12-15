@@ -50,7 +50,6 @@ const SEO: React.FC<SEOProps> = ({
   dateModified,
   articleMeta,
   breadcrumbs,
-  faqs,
   noindex = false,
   omitCanonical = false,
   children,
@@ -129,28 +128,11 @@ const SEO: React.FC<SEOProps> = ({
         }
       : null;
 
-  const faqSchema =
-    faqs && faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        }
-      : null;
-
   const schemas = [
     organizationSchema,
     websiteSchema,
     articleSchema,
     breadcrumbSchema,
-    faqSchema,
   ].filter(Boolean);
 
   return (
