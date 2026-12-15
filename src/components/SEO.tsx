@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
 
 const SITE_NAME = "Cap sur le Monde";
 const SITE_URL = "https://www.cap-sur-le-monde.com";
@@ -63,9 +64,8 @@ const SEO: React.FC<SEOProps> = ({
   const effectiveDateModified =
     articleMeta?.dateModified || dateModified || effectiveDatePublished;
 
-  const pageUrl = url?.startsWith("http")
-    ? url
-    : `${SITE_URL}${url || "/"}`;
+  const location = useLocation();
+  const pageUrl = new URL(url || location.pathname, SITE_URL).href;
 
   const imageUrl = image
     ? image.startsWith("http")

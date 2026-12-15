@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Analytics } from '@vercel/analytics/react';
-import { readConsent, saveConsent, enableAnalytics, CONSENT_OPEN_EVENT } from '@/lib/consent';
+import { readConsent, saveConsent, enableAnalytics, resetConsentCache, CONSENT_OPEN_EVENT } from '@/lib/consent';
 
 const CookieConsent = () => {
   const [consent, setConsent] = useState(readConsent);
@@ -10,7 +10,17 @@ const CookieConsent = () => {
   useEffect(() => {
     const open = () => setVisible(true);
     window.addEventListener(CONSENT_OPEN_EVENT, open);
-    return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
+    const sync = (event: StorageEvent) => {
+      if (event.key !== 'cslm_consent_v2' && event.key !== null) return;
+      resetConsentCache();
+      // Reload to stop any third-party scripts already running in this tab.
+      window.location.reload();
+    };
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(CONSENT_OPEN_EVENT, open);
+      window.removeEventListener('storage', sync);
+    };
   }, []);
 
   useEffect(() => {

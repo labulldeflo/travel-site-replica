@@ -29,6 +29,9 @@ const Recherche = () => {
       <SEO
         title={query ? `Recherche : ${query}` : "Rechercher un article"}
         description="Recherchez des articles, guides et destinations sur Cap sur le Monde."
+        url="/recherche"
+        noindex
+        omitCanonical
         breadcrumbs={[
           { name: "Accueil", url: "/" },
           { name: "Recherche", url: "/recherche" },

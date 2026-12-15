@@ -9,7 +9,8 @@
     "test:seo": "node --test scripts/seo-routing.test.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:privacy": "node --test scripts/privacy-seo.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

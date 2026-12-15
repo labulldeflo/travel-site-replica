@@ -4,11 +4,12 @@ const KEY = 'cslm_consent_v2';
 const GA_ID = 'G-LESCLW87FV';
 const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 let sessionChoice: Consent | null = null;
+let sessionAt = 0;
 type TrackingWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [key: string]: unknown };
 const trackingWindow = () => window as unknown as TrackingWindow;
 export function readConsent(): Consent | null {
   if (typeof window === 'undefined') return null;
-  if (sessionChoice) return sessionChoice;
+  if (sessionChoice && Date.now() >= sessionAt && Date.now() - sessionAt < MAX_AGE) return sessionChoice;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && ['accepted','refused'].includes(saved.choice) && Number.isFinite(saved.at) && Date.now() >= saved.at && Date.now() - saved.at < MAX_AGE) return saved.choice;
@@ -17,6 +18,7 @@ export function readConsent(): Consent | null {
 }
 export function saveConsent(choice: Consent) {
   sessionChoice = choice;
+  sessionAt = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify({choice, at: Date.now()})); } catch { /* session only */ }
   const w = trackingWindow();
   w['ga-disable-' + GA_ID] = choice !== 'accepted';
@@ -45,6 +47,10 @@ export function enableAnalytics() {
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(script);
+}
+export function resetConsentCache() {
+  sessionChoice = null;
+  sessionAt = 0;
 }
 export function openConsentPreferences() {
   window.dispatchEvent(new Event(CONSENT_OPEN_EVENT));
