@@ -7,17 +7,19 @@ import assert from 'node:assert/strict';
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href);
 const root=resolve('dist');
 const integrate=process.argv.includes('--integrate');
-const original=await readFile(resolve(root,'index.html'),'utf8');
 const snapshots=new Map();
 let serveSnapshots=false;
-const pages=['/','/comparatifs/meilleure-assurance-voyage','/guides/securite','/comparatifs/meilleure-carte-bancaire-voyage','/destinations/thailande'];
+const manifest=JSON.parse(await readFile('scripts/routes-manifest.json','utf8'));
+const pages=["/","/comparatifs/meilleure-assurance-voyage","/guides/securite","/comparatifs/meilleure-carte-bancaire-voyage","/destinations/thailande","/blog/assurance-voyage-japon","/blog/internet-esim-japon","/blog/meilleures-activites-kyoto","/blog/meilleures-activites-tokyo","/blog/meilleures-choses-a-faire-bangkok","/blog/meilleures-choses-a-faire-barcelone","/blog/meilleures-choses-a-faire-paris","/blog/meilleures-choses-a-faire-rome","/blog/meilleures-choses-a-faire-tokyo","/blog/meilleurs-hotels-kyoto","/blog/meilleurs-hotels-tokyo","/blog/prix-hotels-japon","/bons-plans/cartes-sim","/bons-plans/hebergement","/bons-plans/vols","/comparatifs/meilleur-adaptateur-universel","/comparatifs/meilleur-equipement-tech-voyage","/comparatifs/meilleur-oreiller-voyage","/comparatifs/meilleur-sac-a-dos-cabine","/comparatifs/meilleur-vpn-voyage","/comparatifs/meilleure-assurance-voyage-japon","/comparatifs/meilleure-batterie-externe-voyage","/comparatifs/meilleure-esim-internationale","/comparatifs/meilleure-esim-japon","/comparatifs/meilleure-location-voiture-etranger","/comparatifs/meilleure-valise-cabine","/comparatifs/meilleurs-accessoires-voyage","/comparatifs/meilleurs-vetements-voyage","/equipement-voyage","/guides/meilleurs-sites-reserver-voyage","/guides/que-mettre-valise","/guides/vol","/premium","/preparer-voyage","/ressources-voyage"];
+const knownRoutes=new Set(manifest.routes);
+for(const path of pages)assert.ok(knownRoutes.has(path),'Unknown route '+path);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{
  try {
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   let file=resolve(root,'.'+pathname);
   if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403).end();return;}
-  if(pages.includes(pathname)){
+  if(knownRoutes.has(pathname)){
    if(serveSnapshots&&snapshots.has(pathname)){res.writeHead(200,{'Content-Type':mime['.html']});res.end(snapshots.get(pathname).html);return;}
    file=resolve(root,'index.html');
   }
@@ -42,6 +44,8 @@ try{
    const root=document.querySelector('#root');
    const links=[...root.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
    const main=root.querySelector('main')||root;
+   const description=document.querySelector('meta[name=description]')?.content||'';
+   const robots=document.querySelector('meta[name=robots]')?.content||'';
    const external=[...main.querySelectorAll('a[href]')].map(a=>({href:a.getAttribute('href'),rel:a.getAttribute('rel')||''})).filter(a=>/^https?:/.test(a.href));
    const clone=document.documentElement.cloneNode(true);
    // Remove only the consent overlay: live React presents it on first visit.
@@ -49,11 +53,17 @@ try{
    clone.querySelectorAll('script:not([type="application/ld+json"])').forEach(n=>{if(!n.getAttribute('src')?.startsWith('/assets/'))n.remove();});
    clone.querySelectorAll('noscript').forEach(n=>n.remove());
    clone.querySelector('#root').setAttribute('data-prerendered','true');
-   return {html:'<!doctype html>\n'+clone.outerHTML,title:document.title,h1:root.querySelector('h1').innerText,links,external,canonical:document.querySelector('link[rel=canonical]').href,textLength:root.innerText.length};
+   return {html:'<!doctype html>\n'+clone.outerHTML,title:document.title,h1:root.querySelector('h1').innerText,links,external,description,robots,canonical:document.querySelector('link[rel=canonical]').href,textLength:root.innerText.length};
   });
   assert.equal(errors.length,0,errors.join('; '));
   assert.ok(result.title&&result.h1&&result.textLength>500);
   assert.ok(!/googletagmanager|adsbygoogle/.test(result.html));
+  assert.ok(result.description.trim(),'missing meta description '+path);
+  assert.ok(!/noindex/i.test(result.robots),'unexpected noindex '+path);
+  for(const href of result.links){
+   const url=new URL(href,origin+path);
+   if(url.origin===origin&&url.pathname!=='/'&&!knownRoutes.has(url.pathname.replace(/\/$/,''))&&!manifest.redirects.some(r=>r.source===url.pathname)&&!url.pathname.startsWith('/assets/')&&!/\.[a-z0-9]+$/i.test(url.pathname))console.log('LINK REVIEW '+path+' -> '+url.pathname);
+  }
   snapshots.set(path,result);
   const target=resolve('.seo-pilot','.'+path,'index.html');
   await mkdir(dirname(target),{recursive:true});await writeFile(target,result.html);
@@ -85,6 +95,14 @@ try{
   assert.ok(!actual.overflow,'horizontal overflow '+path);
   const faq=live.locator('button[aria-expanded="false"][data-state="closed"]').first();
   if(await faq.count()&&await faq.isVisible()){await faq.click();assert.equal(await faq.getAttribute('aria-expanded'),'true');}
+  // Exercise an actual internal navigation, without contacting partner sites.
+  const navigation=await live.evaluate(()=>Array.from(document.querySelectorAll('#root a[href]')).map(a=>a.getAttribute('href')).find(h=>h&&h.startsWith('/')&&!h.startsWith('//')&&h!=='/'&&h!==location.pathname&&!/[?#]/.test(h)));
+  if(navigation&&knownRoutes.has(navigation)){
+   await live.locator('#root a[href='+JSON.stringify(navigation)+']').first().click({timeout:10000});
+   await live.waitForURL(u=>u.pathname===navigation,{timeout:15000});
+   await live.waitForFunction(()=>document.querySelector('#root h1')&&document.querySelector('#root').innerText.length>100);
+   console.log('NAV PASS '+path+' -> '+navigation);
+  }
   assert.equal(errors.length,0,errors.join('; '));
   console.log('PILOT PASS '+path+' static HTML, mobile, refusal, external links; FAQ tested if present');
   await mobile.close();

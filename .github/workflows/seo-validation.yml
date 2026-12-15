@@ -9,7 +9,7 @@ jobs:
   validate:
     if: github.ref == 'refs/heads/seo-reparation-2026'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -46,7 +46,7 @@ jobs:
         run: node --input-type=module -e "import fs from 'node:fs'; const html=fs.readFileSync('dist/index.html','utf8'); console.log('Empty root in output:', /<div id=\"root\"><\\/div>/.test(html)); console.log('HTML bytes:', Buffer.byteLength(html));"
       - name: Install browser for isolated prerender pilot
         run: npm install --prefix "$RUNNER_TEMP/seo-browser" --no-audit --no-fund --ignore-scripts playwright && "$RUNNER_TEMP/seo-browser/node_modules/.bin/playwright" install chromium
-      - name: Render and validate five HTML pilot pages
+      - name: Render and validate commercial lot plus pilot pages
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/seo-browser/node_modules/playwright/index.mjs
         run: node scripts/prerender-pilot.mjs --integrate
