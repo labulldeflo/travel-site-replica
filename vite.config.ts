@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       // Configuration de l'alias @/ pour src (déjà bien configurée)
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 
@@ -43,13 +43,5 @@ export default defineConfig(({ mode }) => ({
   build: {
     emptyOutDir: true,
     cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          ui: ['framer-motion', 'lucide-react'],
-        },
-      },
-    },
   },
 }));
