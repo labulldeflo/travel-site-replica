@@ -2,13 +2,17 @@
 RewriteEngine On
 RewriteBase /
 
-# Force HTTPS
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# Apache 2.4 export only. Lovable and Vercel do not read this file.
+# Never normalize preview hosts or unrelated domains.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?cap-sur-le-monde\.com$ [NC]
+RewriteRule ^meilleure-assurance-voyage/?$ https://www.cap-sur-le-monde.com/comparatifs/meilleure-assurance-voyage [R=301,L]
 
-# Force WWW
-RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^cap-sur-le-monde\.com$ [NC]
+RewriteRule ^ https://www.cap-sur-le-monde.com%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^www\.cap-sur-le-monde\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://www.cap-sur-le-monde.com%{REQUEST_URI} [R=301,L,NE]
 
 # Remove trailing slash (except root)
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -18,18 +22,69 @@ RewriteRule ^ %1 [R=301,L]
 # Legacy URL -> new comparatif URL
 RewriteRule ^meilleure-assurance-voyage/?$ /comparatifs/meilleure-assurance-voyage [R=301,L]
 
-# Redirect /index.htm to root
+# Only redirect explicit browser requests, not the internal SPA fallback.
+RewriteCond %{THE_REQUEST} \s/+index\.htm(?:[?\s]) [NC]
 RewriteRule ^index\.htm$ / [R=301,L]
 
 # Redirect /index.html to root
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
 # Redirect any .html or .htm URL to its clean version (strip extension)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html?[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 
-# Handle SPA routing - redirect all requests to index.html
+# BEGIN GENERATED PUBLIC ROUTES
+# Generated from src/App.tsx. Do not edit this block by hand.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+RewriteRule ^(?:a-propos|afrique|amerique|blog|blog/applications-indispensables-voyage|blog/assurance-voyage-japon|blog/budget-road-trip-islande-2026|blog/budget-transport-japon|blog/budget-voyage-cambodge|blog/budget-voyage-croatie|blog/budget-voyage-espagne|blog/budget-voyage-grece|blog/budget-voyage-indonesie|blog/budget-voyage-italie|blog/budget-voyage-japon|blog/budget-voyage-laos|blog/budget-voyage-maroc|blog/budget-voyage-mexique|blog/budget-voyage-perou|blog/budget-voyage-portugal|blog/budget-voyage-thailande|blog/budget-voyage-vietnam|blog/cerisiers-japon|blog/chateaux-japon|blog/comment-se-deplacer-japon)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:blog/cout-repas-japon|blog/destinations-voyager-seule-50-ans|blog/erreurs-a-eviter-voyage|blog/excursions-depuis-tokyo|blog/festivals-japon|blog/guide-complet-japon|blog/internet-esim-japon|blog/itineraire-cambodge-10-jours|blog/itineraire-croatie-10-jours|blog/itineraire-espagne-10-jours|blog/itineraire-grece-10-jours|blog/itineraire-indonesie-10-jours|blog/itineraire-italie-10-jours|blog/itineraire-japon-10-jours|blog/itineraire-japon-2-semaines|blog/itineraire-japon-7-jours|blog/itineraire-laos-10-jours|blog/itineraire-maroc-10-jours|blog/itineraire-mexique-10-jours|blog/itineraire-perou-10-jours|blog/itineraire-portugal-10-jours|blog/itineraire-thailande-10-jours|blog/itineraire-vietnam-10-jours|blog/itineraire-vietnam-15-jours|blog/japon-automne)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:blog/japon-ete|blog/japon-hiver|blog/japon-pas-cher-astuces-budget|blog/japon-printemps|blog/jr-pass-japon|blog/meilleures-activites-kyoto|blog/meilleures-activites-tokyo|blog/meilleures-choses-a-faire-bangkok|blog/meilleures-choses-a-faire-barcelone|blog/meilleures-choses-a-faire-paris|blog/meilleures-choses-a-faire-rome|blog/meilleures-choses-a-faire-tokyo|blog/meilleurs-hotels-kyoto|blog/meilleurs-hotels-tokyo|blog/organiser-tour-monde-budget-limite|blog/ou-dormir-japon|blog/paysages-japon|blog/prix-hotels-japon|blog/quand-partir-cambodge|blog/quand-partir-croatie|blog/quand-partir-espagne|blog/quand-partir-grece|blog/quand-partir-indonesie|blog/quand-partir-italie|blog/quand-partir-japon)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:blog/quand-partir-laos|blog/quand-partir-maroc|blog/quand-partir-mexique|blog/quand-partir-perou|blog/quand-partir-portugal|blog/quand-partir-thailande|blog/quand-partir-vietnam|blog/quartiers-loger-kyoto|blog/quartiers-loger-tokyo|blog/que-faire-bangkok|blog/que-faire-barcelone|blog/que-faire-fukuoka|blog/que-faire-hiroshima|blog/que-faire-kyoto|blog/que-faire-nara|blog/que-faire-osaka|blog/que-faire-paris|blog/que-faire-rome|blog/que-faire-sapporo|blog/que-faire-tokyo|blog/road-trip-europe-2026|blog/temples-japon|blog/trains-japonais|blog/villages-traditionnels-japon|blog/visa-vietnam-formalites)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:blog/voyage-japon-pas-cher|bons-plans/cartes-sim|bons-plans/hebergement|bons-plans/vols|budget-voyage|comparatifs/meilleur-adaptateur-universel|comparatifs/meilleur-equipement-tech-voyage|comparatifs/meilleur-oreiller-voyage|comparatifs/meilleur-sac-a-dos-cabine|comparatifs/meilleur-vpn-voyage|comparatifs/meilleure-assurance-voyage|comparatifs/meilleure-assurance-voyage-japon|comparatifs/meilleure-batterie-externe-voyage|comparatifs/meilleure-carte-bancaire-voyage|comparatifs/meilleure-esim-internationale|comparatifs/meilleure-esim-japon|comparatifs/meilleure-location-voiture-etranger|comparatifs/meilleure-valise-cabine|comparatifs/meilleurs-accessoires-voyage|comparatifs/meilleurs-vetements-voyage|contact|destinations|destinations/afrique-du-sud|destinations/afrique-du-sud/cape-town|destinations/argentine)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:destinations/argentine/buenos-aires|destinations/argentine/iguazu|destinations/argentine/mendoza|destinations/argentine/patagonie|destinations/argentine/peninsula-valdes|destinations/argentine/salta|destinations/autriche|destinations/autriche/salzbourg|destinations/autriche/tyrol|destinations/autriche/vienne|destinations/birmanie|destinations/birmanie/bagan|destinations/birmanie/mandalay|destinations/birmanie/yangon|destinations/bresil|destinations/bresil/amazonie|destinations/bresil/rio|destinations/bresil/salvador|destinations/bresil/sao-paulo|destinations/brunei|destinations/brunei/bandar-seri-begawan|destinations/cambodge|destinations/cambodge/phnom-penh|destinations/cambodge/siem-reap|destinations/cambodge/sihanoukville)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:destinations/canada|destinations/canada/banff|destinations/canada/montreal|destinations/canada/quebec|destinations/canada/toronto|destinations/canada/vancouver|destinations/chili|destinations/chili/atacama|destinations/chili/santiago|destinations/chili/torres-del-paine|destinations/colombie|destinations/colombie/bogota|destinations/colombie/cartagene|destinations/colombie/medellin|destinations/coree-du-sud|destinations/coree-du-sud/busan|destinations/coree-du-sud/seoul|destinations/croatie|destinations/croatie/dubrovnik|destinations/croatie/plitvice|destinations/croatie/split|destinations/egypte|destinations/egypte/alexandrie|destinations/egypte/gizeh|destinations/egypte/le-caire)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:destinations/egypte/louxor|destinations/espagne|destinations/espagne/andalousie|destinations/espagne/barcelone|destinations/espagne/madrid|destinations/france|destinations/france/alpes|destinations/france/alsace|destinations/france/cote-azur|destinations/france/lyon|destinations/france/paris|destinations/france/provence|destinations/grece|destinations/grece/athenes|destinations/grece/crete|destinations/grece/mykonos|destinations/grece/santorin|destinations/hongrie|destinations/hongrie/budapest|destinations/indonesie|destinations/indonesie/bali|destinations/indonesie/java|destinations/irlande|destinations/irlande/dublin|destinations/irlande/galway)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:destinations/islande|destinations/islande/reykjavik|destinations/italie|destinations/italie/rome|destinations/italie/toscane|destinations/italie/venise|destinations/japon|destinations/japon/kyoto|destinations/japon/osaka|destinations/japon/tokyo|destinations/kenya|destinations/kenya/masai-mara|destinations/kenya/nairobi|destinations/laos|destinations/laos/luang-prabang|destinations/laos/vang-vieng|destinations/laos/vientiane|destinations/madagascar|destinations/madagascar/allee-baobabs|destinations/madagascar/antananarivo|destinations/malaisie|destinations/malaisie/borneo|destinations/malaisie/kuala-lumpur|destinations/malaisie/penang|destinations/maroc)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:destinations/maroc/chefchaouen|destinations/maroc/fes|destinations/maroc/marrakech|destinations/maroc/sahara|destinations/mexique|destinations/mexique/cancun|destinations/mexique/mexico|destinations/mexique/oaxaca|destinations/norvege|destinations/norvege/bergen|destinations/norvege/fjords|destinations/norvege/oslo|destinations/perou|destinations/perou/arequipa|destinations/perou/lima|destinations/perou/machu-picchu|destinations/perou/titicaca|destinations/philippines|destinations/philippines/boracay|destinations/philippines/manille|destinations/philippines/palawan|destinations/portugal|destinations/portugal/algarve|destinations/portugal/lisbonne|destinations/portugal/porto)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:destinations/singapour|destinations/singapour/singapour|destinations/suisse|destinations/suisse/geneve|destinations/suisse/zurich|destinations/tanzanie|destinations/tanzanie/kilimandjaro|destinations/tanzanie/zanzibar|destinations/thailande|destinations/thailande/bangkok|destinations/thailande/chiang-mai|destinations/thailande/iles-sud|destinations/timor-oriental|destinations/timor-oriental/dili|destinations/usa|destinations/usa/grand-canyon|destinations/usa/las-vegas|destinations/usa/los-angeles|destinations/usa/new-york|destinations/usa/san-francisco|destinations/vietnam|destinations/vietnam/baie-d-halong|destinations/vietnam/hanoi|destinations/vietnam/ho-chi-minh|destinations/vietnam/hoi-an)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:equipement-voyage|europe|guide-gratuit|guides|guides/budget|guides/budget-cambodge|guides/budget-espagne|guides/budget-indonesie|guides/budget-italie|guides/budget-laos|guides/budget-maroc|guides/budget-portugal|guides/budget-thailande|guides/budget-vietnam|guides/budget-voyage|guides/couple|guides/guide-complet-cambodge|guides/guide-complet-espagne|guides/guide-complet-indonesie|guides/guide-complet-italie|guides/guide-complet-laos|guides/guide-complet-maroc|guides/guide-complet-portugal|guides/guide-complet-thailande|guides/guide-complet-vietnam)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:guides/itineraire-voyage|guides/meilleurs-sites-reserver-voyage|guides/ou-voyager|guides/photo|guides/photo-thailande|guides/photo-vietnam|guides/planification|guides/preparer-voyage|guides/que-mettre-valise|guides/securite|guides/street-food-cambodge|guides/street-food-espagne|guides/street-food-indonesie|guides/street-food-italie|guides/street-food-maroc|guides/street-food-portugal|guides/street-food-thailande|guides/street-food-vietnam|guides/thailande-famille|guides/transport-cambodge|guides/transport-espagne|guides/transport-indonesie|guides/transport-italie|guides/transport-laos|guides/transport-maroc)/?$ /index.html [END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:guides/transport-portugal|guides/transport-thailande|guides/transport-vietnam|guides/vietnam-famille|guides/vol|mentions-legales|planificateur-budget|politique-confidentialite|premium|preparer-voyage|recherche|ressources-gratuites|ressources-gratuites/erreurs-voyage|ressources-gratuites/liste-valise-voyage|ressources-gratuites/planificateur-voyage|ressources-voyage|ressources/checklist-documents-voyage|ressources/checklist-valise-destination|ressources/guide-afrique|ressources/guide-asie-sud-est|ressources/guide-europe|ressources/guide-tour-du-monde|ressources/top-applis-voyage|tests)/?$ /index.html [END,NC]
+# Preserve real files and directories; reject unmatched paths with HTTP 404.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ - [R=404,L]
+# END GENERATED PUBLIC ROUTES
 </IfModule>
+
+ErrorDocument 404 /404.html

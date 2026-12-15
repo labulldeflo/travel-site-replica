@@ -1,4 +1,5 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
       "source": "/index.htm",
@@ -7,13 +8,1441 @@
     },
     {
       "source": "/meilleure-assurance-voyage",
-      "destination": "/comparatifs/meilleure-assurance-voyage",
+      "destination": "https://www.cap-sur-le-monde.com/comparatifs/meilleure-assurance-voyage",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?cap-sur-le-monde\\.com"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/meilleure-assurance-voyage/",
+      "destination": "https://www.cap-sur-le-monde.com/comparatifs/meilleure-assurance-voyage",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?cap-sur-le-monde\\.com"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://www.cap-sur-le-monde.com/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cap-sur-le-monde\\.com"
+        }
+      ],
       "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/a-propos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/afrique",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/amerique",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/applications-indispensables-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/assurance-voyage-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-road-trip-islande-2026",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-transport-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-croatie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-grece",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-laos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-mexique",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-perou",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/budget-voyage-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/cerisiers-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/chateaux-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/comment-se-deplacer-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/cout-repas-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/destinations-voyager-seule-50-ans",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/erreurs-a-eviter-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/excursions-depuis-tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/festivals-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/guide-complet-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/internet-esim-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-cambodge-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-croatie-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-espagne-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-grece-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-indonesie-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-italie-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-japon-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-japon-2-semaines",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-japon-7-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-laos-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-maroc-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-mexique-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-perou-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-portugal-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-thailande-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-vietnam-10-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/itineraire-vietnam-15-jours",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/japon-automne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/japon-ete",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/japon-hiver",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/japon-pas-cher-astuces-budget",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/japon-printemps",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/jr-pass-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-activites-kyoto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-activites-tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-choses-a-faire-bangkok",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-choses-a-faire-barcelone",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-choses-a-faire-paris",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-choses-a-faire-rome",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleures-choses-a-faire-tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleurs-hotels-kyoto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/meilleurs-hotels-tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/organiser-tour-monde-budget-limite",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/ou-dormir-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/paysages-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/prix-hotels-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-croatie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-grece",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-laos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-mexique",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-perou",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quand-partir-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quartiers-loger-kyoto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/quartiers-loger-tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-bangkok",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-barcelone",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-fukuoka",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-hiroshima",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-kyoto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-nara",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-osaka",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-paris",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-rome",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-sapporo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/que-faire-tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/road-trip-europe-2026",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/temples-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/trains-japonais",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/villages-traditionnels-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/visa-vietnam-formalites",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/voyage-japon-pas-cher",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bons-plans/cartes-sim",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bons-plans/hebergement",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bons-plans/vols",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/budget-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleur-adaptateur-universel",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleur-equipement-tech-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleur-oreiller-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleur-sac-a-dos-cabine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleur-vpn-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-assurance-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-assurance-voyage-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-batterie-externe-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-carte-bancaire-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-esim-internationale",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-esim-japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-location-voiture-etranger",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleure-valise-cabine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleurs-accessoires-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comparatifs/meilleurs-vetements-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/afrique-du-sud",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/afrique-du-sud/cape-town",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine/buenos-aires",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine/iguazu",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine/mendoza",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine/patagonie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine/peninsula-valdes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/argentine/salta",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/autriche",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/autriche/salzbourg",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/autriche/tyrol",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/autriche/vienne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/birmanie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/birmanie/bagan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/birmanie/mandalay",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/birmanie/yangon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/bresil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/bresil/amazonie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/bresil/rio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/bresil/salvador",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/bresil/sao-paulo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/brunei",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/brunei/bandar-seri-begawan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/cambodge/phnom-penh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/cambodge/siem-reap",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/cambodge/sihanoukville",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/canada",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/canada/banff",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/canada/montreal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/canada/quebec",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/canada/toronto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/canada/vancouver",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/chili",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/chili/atacama",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/chili/santiago",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/chili/torres-del-paine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/colombie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/colombie/bogota",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/colombie/cartagene",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/colombie/medellin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/coree-du-sud",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/coree-du-sud/busan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/coree-du-sud/seoul",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/croatie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/croatie/dubrovnik",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/croatie/plitvice",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/croatie/split",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/egypte",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/egypte/alexandrie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/egypte/gizeh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/egypte/le-caire",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/egypte/louxor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/espagne/andalousie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/espagne/barcelone",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/espagne/madrid",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france/alpes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france/alsace",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france/cote-azur",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france/lyon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france/paris",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/france/provence",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/grece",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/grece/athenes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/grece/crete",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/grece/mykonos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/grece/santorin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/hongrie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/hongrie/budapest",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/indonesie/bali",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/indonesie/java",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/irlande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/irlande/dublin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/irlande/galway",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/islande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/islande/reykjavik",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/italie/rome",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/italie/toscane",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/italie/venise",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/japon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/japon/kyoto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/japon/osaka",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/japon/tokyo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/kenya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/kenya/masai-mara",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/kenya/nairobi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/laos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/laos/luang-prabang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/laos/vang-vieng",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/laos/vientiane",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/madagascar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/madagascar/allee-baobabs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/madagascar/antananarivo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/malaisie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/malaisie/borneo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/malaisie/kuala-lumpur",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/malaisie/penang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/maroc/chefchaouen",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/maroc/fes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/maroc/marrakech",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/maroc/sahara",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/mexique",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/mexique/cancun",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/mexique/mexico",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/mexique/oaxaca",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/norvege",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/norvege/bergen",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/norvege/fjords",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/norvege/oslo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/perou",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/perou/arequipa",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/perou/lima",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/perou/machu-picchu",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/perou/titicaca",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/philippines",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/philippines/boracay",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/philippines/manille",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/philippines/palawan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/portugal/algarve",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/portugal/lisbonne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/portugal/porto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/singapour",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/singapour/singapour",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/suisse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/suisse/geneve",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/suisse/zurich",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/tanzanie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/tanzanie/kilimandjaro",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/tanzanie/zanzibar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/thailande/bangkok",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/thailande/chiang-mai",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/thailande/iles-sud",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/timor-oriental",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/timor-oriental/dili",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/usa",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/usa/grand-canyon",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/usa/las-vegas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/usa/los-angeles",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/usa/new-york",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/usa/san-francisco",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/vietnam/baie-d-halong",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/vietnam/hanoi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/vietnam/ho-chi-minh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/destinations/vietnam/hoi-an",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/equipement-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/europe",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guide-gratuit",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-laos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/budget-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/couple",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-laos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/guide-complet-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/itineraire-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/meilleurs-sites-reserver-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/ou-voyager",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/photo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/photo-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/photo-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/planification",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/preparer-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/que-mettre-valise",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/securite",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/street-food-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/thailande-famille",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-cambodge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-espagne",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-indonesie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-italie",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-laos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-maroc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-portugal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-thailande",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/transport-vietnam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/vietnam-famille",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/vol",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/meilleure-assurance-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/planificateur-budget",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/politique-confidentialite",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/premium",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/preparer-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/recherche",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources-gratuites",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources-gratuites/erreurs-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources-gratuites/liste-valise-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources-gratuites/planificateur-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/checklist-documents-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/checklist-valise-destination",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/guide-afrique",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/guide-asie-sud-est",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/guide-europe",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/guide-tour-du-monde",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ressources/top-applis-voyage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tests",
       "destination": "/index.html"
     }
   ],

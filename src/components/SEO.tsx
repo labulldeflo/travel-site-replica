@@ -25,6 +25,8 @@ interface SEOProps {
   hideH1?: boolean;
   isHomePage?: boolean;
   noindex?: boolean;
+  /** Omit the canonical on error pages without affecting other metadata. */
+  omitCanonical?: boolean;
   /** H1 alternatif (utilisé par certaines pages internes). */
   h1?: string;
   /** Métadonnées article legacy (auteur/date). */
@@ -50,6 +52,7 @@ const SEO: React.FC<SEOProps> = ({
   breadcrumbs,
   faqs,
   noindex = false,
+  omitCanonical = false,
   children,
 }) => {
   // Compatibilité avec les anciennes pages du site : plusieurs utilisent encore
@@ -156,7 +159,7 @@ const SEO: React.FC<SEOProps> = ({
 
       <meta name="description" content={description} />
       <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-      <link rel="canonical" href={pageUrl} />
+      {!omitCanonical && <link rel="canonical" href={pageUrl} />}
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
