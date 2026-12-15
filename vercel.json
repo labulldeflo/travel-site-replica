@@ -16,5 +16,10 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "seo-reparation-2026": false
+    }
+  }
 }
