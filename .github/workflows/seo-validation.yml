@@ -44,6 +44,18 @@ jobs:
         run: npm run test:seo && npm run test:privacy
       - name: Check HTML output for prerender baseline
         run: node --input-type=module -e "import fs from 'node:fs'; const html=fs.readFileSync('dist/index.html','utf8'); console.log('Empty root in output:', /<div id=\"root\"><\\/div>/.test(html)); console.log('HTML bytes:', Buffer.byteLength(html));"
+      - name: Install browser for isolated prerender pilot
+        run: npm install --prefix "$RUNNER_TEMP/seo-browser" --no-audit --no-fund --ignore-scripts playwright && "$RUNNER_TEMP/seo-browser/node_modules/.bin/playwright" install chromium
+      - name: Render and validate five HTML pilot pages
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/seo-browser/node_modules/playwright/index.mjs
+        run: node scripts/prerender-pilot.mjs
+      - name: Save pilot HTML for inspection only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seo-prerender-pilot
+          path: .seo-pilot/
+          retention-days: 1
       - name: Report exact corrected dependency versions
         if: always()
         run: node -e "const l=require('./package-lock.json'); for(const [p,v] of Object.entries(l.packages)) if(/node_modules\\/(cross-spawn|react-router-dom|lodash|sharp|ws|zod|i18next|fflate)$/.test(p)) console.log(p,v.version)"
