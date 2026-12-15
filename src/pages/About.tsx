@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import React from "react";
 import { MapPin, Heart, Camera, Users, LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -61,7 +62,8 @@ const About = () => {
     description: t("about.values.community.desc")
   }];
   return <div className="min-h-screen flex flex-col">
-      <Header />
+      <SEO title="À propos de Cap sur le Monde" description="Découvrez Cap sur le Monde, notre démarche et nos valeurs pour préparer vos voyages." url="/a-propos" hideH1={true} />
+        <Header />
 
       <main className="flex-grow pt-[var(--header-height, 6rem)]">
         {" "}

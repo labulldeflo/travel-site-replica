@@ -60,7 +60,7 @@ try{
   await page.waitForFunction(expected=>document.querySelector('link[rel=canonical]')?.href===expected,'https://www.cap-sur-le-monde.com'+path,{timeout:15000});
   const result=await page.evaluate(()=>{
    const root=document.querySelector('#root');
-   const links=[...root.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
+   const links=[...root.querySelectorAll('a[href]')].filter(a=>!a.closest('section[aria-label="Préférences de confidentialité"]')).map(a=>a.getAttribute('href'));
    const main=root.querySelector('main')||root;
    const description=document.querySelector('meta[name=description]')?.content||'';
    const robots=document.querySelector('meta[name=robots]')?.content||'';

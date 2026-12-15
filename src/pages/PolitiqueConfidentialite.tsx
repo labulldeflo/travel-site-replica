@@ -10,6 +10,7 @@ const PolitiqueConfidentialite = () => {
         title="Politique de confidentialité"
         description="Politique de confidentialité du site Cap sur le Monde : collecte de données, cookies et droits des utilisateurs."
         url="/politique-confidentialite"
+        hideH1={true}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
           { name: "Politique de confidentialité", url: "/politique-confidentialite" },
@@ -18,6 +19,7 @@ const PolitiqueConfidentialite = () => {
       <div className="min-h-screen">
         <Header />
         <main className="pt-24 pb-16">
+          <h1 className="container mx-auto px-4 text-3xl font-elegant font-bold mb-6">Politique de confidentialité</h1>
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto prose prose-sm">
               <h2 className="text-2xl font-elegant font-bold text-foreground mb-6">Collecte des données</h2>

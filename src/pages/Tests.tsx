@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { useState, useMemo, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Star, ShoppingCart, ExternalLink, CheckCircle, XCircle, Award, TrendingUp, Shield, Filter, ArrowUpDown, ClipboardList, Check, Square, Search, X } from 'lucide-react';
@@ -438,7 +439,8 @@ const Tests = () => {
 
   return (
     <div className="min-h-screen">
-      <Header />
+      <SEO title="Tests et comparatifs de matériel de voyage" description="Découvrez nos tests et comparatifs de matériel et accessoires pour préparer vos voyages." url="/tests" hideH1={true} />
+        <Header />
       
       <main className="pt-24">
         {/* Hero Section */}

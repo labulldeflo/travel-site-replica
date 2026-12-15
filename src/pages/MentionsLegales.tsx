@@ -9,6 +9,7 @@ const MentionsLegales = () => {
         title="Mentions légales"
         description="Mentions légales du site Cap sur le Monde : éditeur, hébergement, propriété intellectuelle et conditions d'utilisation."
         url="/mentions-legales"
+        hideH1={true}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
           { name: "Mentions légales", url: "/mentions-legales" },
@@ -17,6 +18,7 @@ const MentionsLegales = () => {
       <div className="min-h-screen">
         <Header />
         <main className="pt-24 pb-16">
+          <h1 className="container mx-auto px-4 text-3xl font-elegant font-bold mb-6">Mentions légales</h1>
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto prose prose-sm">
               <h2 className="text-2xl font-elegant font-bold text-foreground mb-6">Éditeur du site</h2>
