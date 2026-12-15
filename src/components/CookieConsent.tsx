@@ -36,7 +36,7 @@ const CookieConsent = () => {
 
   return <>
     {consent === 'accepted' && <Analytics />}
-    {visible && <section aria-label="Préférences de confidentialité" className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4">
+    {visible && <section aria-label="Préférences de confidentialité" className="fixed bottom-0 left-0 right-0 z-[10000] isolate p-3 sm:p-4">
       <div className="max-w-2xl mx-auto bg-background border border-border rounded-xl shadow-lg p-4 sm:p-5">
         <p className="text-sm font-medium mb-1">Confidentialité et mesure d’audience</p>
         <p className="text-xs text-muted-foreground mb-3">
