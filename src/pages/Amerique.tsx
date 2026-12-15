@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"; // TabsContent n'est pas utilisé ici
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -51,14 +52,14 @@ const InfoItem: React.FC<InfoItemProps> = ({ Icon, iconColor, value }) => (
 );
 
 // --- Fonctions de Données Externalisées (Optimisation) ---
-const getDestinationData = (t: (key: string, options?: any) => any, key: string) => {
+const getDestinationData = (t: TFunction, key: string) => {
   return {
     description: t(`destinations:${key}.description`),
     duration: t(`destinations:${key}.duration`),
     budget: t(`destinations:${key}.budget`),
     highlights: t(`destinations:${key}.highlights`, {
       returnObjects: true,
-    }) as string[],
+    }) as unknown as string[],
     bestTime: t(`destinations:${key}.bestTime`),
     difficulty: t(`destinations:${key}.difficulty`),
   };

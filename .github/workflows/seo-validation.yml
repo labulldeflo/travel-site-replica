@@ -31,14 +31,12 @@ jobs:
         run: npm audit fix --legacy-peer-deps --ignore-scripts --no-fund
       - name: Audit production dependencies
         if: success()
-        continue-on-error: true
         run: npm audit --omit=dev --audit-level=moderate
       - name: Audit all dependencies
         if: success()
         continue-on-error: true
         run: npm audit --audit-level=moderate
       - name: TypeScript diagnostics
-        continue-on-error: true
         run: npx --no-install tsc --noEmit -p tsconfig.app.json
       - name: Compile without deployment
         run: npm run build

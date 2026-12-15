@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"; // TabsContent n'est pas utilisé dans cette version
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -36,13 +37,13 @@ interface Destination {
 // --- 2. Fonctions de Données Externalisées (Optimisation) ---
 // La logique de récupération des données reste dans le composant, mais la structure des destinations est externalisée.
 
-const getDestinationData = (t: (key: string, options?: any) => any, key: string) => {
+const getDestinationData = (t: TFunction, key: string) => {
   return {
     description: t(`destinations:${key}.description`),
     duration: t(`destinations:${key}.duration`),
     budget: t(`destinations:${key}.budget`),
     // Assurez-vous que la clé de traduction est correctement typée pour retourner un tableau
-    highlights: t(`destinations:${key}.highlights`, { returnObjects: true }) as string[],
+    highlights: t(`destinations:${key}.highlights`, { returnObjects: true }) as unknown as string[],
     bestTime: t(`destinations:${key}.bestTime`),
     difficulty: t(`destinations:${key}.difficulty`),
   };
