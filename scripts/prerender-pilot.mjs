@@ -1,4 +1,4 @@
-// Experimental snapshots only: never modifies dist or hosting configuration.
+// Pilot integration is opt-in; preserve the original SPA shell for other routes.
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile, stat } from 'node:fs/promises';
 import { resolve, extname, dirname, sep } from 'node:path';
@@ -6,6 +6,10 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href);
 const root=resolve('dist');
+const integrate=process.argv.includes('--integrate');
+const original=await readFile(resolve(root,'index.html'),'utf8');
+const snapshots=new Map();
+let serveSnapshots=false;
 const pages=['/','/comparatifs/meilleure-assurance-voyage','/guides/securite','/comparatifs/meilleure-carte-bancaire-voyage','/destinations/thailande'];
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{
@@ -13,7 +17,10 @@ const server=createServer(async(req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   let file=resolve(root,'.'+pathname);
   if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403).end();return;}
-  if(pages.includes(pathname))file=resolve(root,'index.html');
+  if(pages.includes(pathname)){
+   if(serveSnapshots&&snapshots.has(pathname)){res.writeHead(200,{'Content-Type':mime['.html']});res.end(snapshots.get(pathname).html);return;}
+   file=resolve(root,'index.html');
+  }
   if(!(await stat(file)).isFile())throw Error('not a file');
   res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(await readFile(file));
  }catch{res.writeHead(404).end();}
@@ -34,18 +41,64 @@ try{
   const result=await page.evaluate(()=>{
    const root=document.querySelector('#root');
    const links=[...root.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
+   const main=root.querySelector('main')||root;
+   const external=[...main.querySelectorAll('a[href]')].map(a=>({href:a.getAttribute('href'),rel:a.getAttribute('rel')||''})).filter(a=>/^https?:/.test(a.href));
    const clone=document.documentElement.cloneNode(true);
    // Remove only the consent overlay: live React presents it on first visit.
    clone.querySelectorAll('section[aria-label="Préférences de confidentialité"]').forEach(n=>n.remove());
    clone.querySelectorAll('script:not([type="application/ld+json"])').forEach(n=>{if(!n.getAttribute('src')?.startsWith('/assets/'))n.remove();});
-   return {html:'<!doctype html>\n'+clone.outerHTML,title:document.title,h1:root.querySelector('h1').innerText,links,canonical:document.querySelector('link[rel=canonical]').href,textLength:root.innerText.length};
+   clone.querySelectorAll('noscript').forEach(n=>n.remove());
+   clone.querySelector('#root').setAttribute('data-prerendered','true');
+   return {html:'<!doctype html>\n'+clone.outerHTML,title:document.title,h1:root.querySelector('h1').innerText,links,external,canonical:document.querySelector('link[rel=canonical]').href,textLength:root.innerText.length};
   });
   assert.equal(errors.length,0,errors.join('; '));
   assert.ok(result.title&&result.h1&&result.textLength>500);
   assert.ok(!/googletagmanager|adsbygoogle/.test(result.html));
+  snapshots.set(path,result);
   const target=resolve('.seo-pilot','.'+path,'index.html');
   await mkdir(dirname(target),{recursive:true});await writeFile(target,result.html);
   console.log(JSON.stringify({path,title:result.title,h1:result.h1,canonical:result.canonical,links:result.links.length,characters:result.textLength,bytes:Buffer.byteLength(result.html)}));
   await page.close();
+ }
+ serveSnapshots=true;
+ for(const path of pages){
+  const expected=snapshots.get(path);
+  const offline=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+  await offline.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  const staticPage=await offline.newPage();
+  assert.equal((await staticPage.goto(origin+path)).status(),200);
+  assert.equal(await staticPage.locator('#root h1').first().innerText(),expected.h1);
+  assert.equal(await staticPage.locator('link[rel=canonical]').getAttribute('href'),expected.canonical);
+  assert.ok((await staticPage.locator('#root').innerText()).length>500);
+  const staticLinks=await staticPage.locator('#root a[href]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+  for(const href of expected.links)assert.ok(staticLinks.includes(href),'missing static link '+href);
+  await offline.close();
+  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+  await mobile.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  const live=await mobile.newPage();const errors=[];live.on('pageerror',e=>errors.push(e.message));
+  await live.goto(origin+path,{waitUntil:'domcontentloaded'});
+  await live.getByRole('button',{name:'Refuser',exact:true}).click({timeout:30000});
+  await live.waitForFunction(()=>document.querySelector('#root h1')&&document.querySelector('#root').innerText.length>500);
+  assert.equal(await live.locator('#root h1').first().innerText(),expected.h1);
+  const actual=await live.evaluate(()=>{const root=document.querySelector('#root');const main=root.querySelector('main')||root;return {external:[...main.querySelectorAll('a[href]')].map(a=>({href:a.getAttribute('href'),rel:a.getAttribute('rel')||''})).filter(a=>/^https?:/.test(a.href)),overflow:document.documentElement.scrollWidth>innerWidth+2};});
+  assert.deepEqual(actual.external,expected.external,'external link or rel mismatch '+path);
+  assert.ok(!actual.overflow,'horizontal overflow '+path);
+  const faq=live.locator('button[aria-expanded="false"][data-state="closed"]').first();
+  if(await faq.count()&&await faq.isVisible()){await faq.click();assert.equal(await faq.getAttribute('aria-expanded'),'true');}
+  assert.equal(errors.length,0,errors.join('; '));
+  console.log('PILOT PASS '+path+' static HTML, mobile, refusal, external links; FAQ tested if present');
+  await mobile.close();
+ }
+ if(integrate){
+  // Separate output: the normal index.html stays the SPA fallback.
+  for(const [path,result] of snapshots){
+   const target=resolve(root,'_prerender',path==='/'?'home.html':'.'+path+'.html');
+   await mkdir(dirname(target),{recursive:true});await writeFile(target,result.html);
+  }
+  const config=JSON.parse(await readFile('vercel.json','utf8'));
+  for(const rule of config.rewrites)if(snapshots.has(rule.source))rule.destination='/_prerender/'+(rule.source==='/'?'home.html':rule.source.slice(1)+'.html');
+  // Output configuration is isolated from the normal production configuration.
+  await writeFile('.seo-pilot/vercel.pilot.json',JSON.stringify(config,null,2)+'\n');
+  await writeFile('.seo-pilot/README.txt','Experimental Vercel rewrite map; not activated. SPA fallback retained.\n');
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

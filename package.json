@@ -10,7 +10,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:privacy": "node --test scripts/privacy-seo.test.mjs"
+    "test:privacy": "node --test scripts/privacy-seo.test.mjs",
+    "build:pilot": "npm run build && node scripts/prerender-pilot.mjs --integrate"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

@@ -49,12 +49,15 @@ jobs:
       - name: Render and validate five HTML pilot pages
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/seo-browser/node_modules/playwright/index.mjs
-        run: node scripts/prerender-pilot.mjs
+        run: node scripts/prerender-pilot.mjs --integrate
       - name: Save pilot HTML for inspection only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: seo-prerender-pilot
-          path: .seo-pilot/
+          path: |
+            .seo-pilot/
+            dist/_prerender/
+          include-hidden-files: true
           retention-days: 1
       - name: Report exact corrected dependency versions
         if: always()
