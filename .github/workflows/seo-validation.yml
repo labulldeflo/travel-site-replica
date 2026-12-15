@@ -1,0 +1,52 @@
+name: SEO validation (no deployment)
+on:
+  push:
+    branches: [seo-reparation-2026]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/seo-reparation-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static routing and privacy tests
+        run: npm run test:seo && npm run test:privacy
+      - name: Check existing lockfile
+        id: lock
+        continue-on-error: true
+        run: npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+      - name: Resolve declared dependencies in temporary checkout if lock is stale
+        if: steps.lock.outcome == 'failure'
+        run: npm install --package-lock-only --legacy-peer-deps --ignore-scripts --no-audit --no-fund && npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+      - name: Audit production dependencies
+        if: success()
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Audit all dependencies
+        if: success()
+        continue-on-error: true
+        run: npm audit --audit-level=moderate
+      - name: TypeScript diagnostics
+        continue-on-error: true
+        run: npx --no-install tsc --noEmit -p tsconfig.app.json
+      - name: Compile without deployment
+        run: npm run build
+      - name: Verify generated sitemap and routing
+        run: npm run test:seo && npm run test:privacy
+      - name: Check HTML output for prerender baseline
+        run: node --input-type=module -e "import fs from 'node:fs'; const html=fs.readFileSync('dist/index.html','utf8'); console.log('Empty root in output:', /<div id=\"root\"><\\/div>/.test(html)); console.log('HTML bytes:', Buffer.byteLength(html));"
+      - name: Save resolved lockfile for review (not site files)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-validation-lockfile
+          path: package-lock.json
+          retention-days: 1
