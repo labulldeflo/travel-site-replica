@@ -27,7 +27,7 @@ const MeilleurOreillerVoyage = () => {
         hideH1
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Équipement voyage", url: "/equipement-voyage" },
           { name: "Meilleur oreiller de voyage", url: "/comparatifs/meilleur-oreiller-voyage" },
         ]}
       />

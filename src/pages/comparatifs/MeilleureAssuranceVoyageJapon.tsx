@@ -51,7 +51,7 @@ const MeilleureAssuranceVoyageJapon = () => {
         }}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Préparer son voyage", url: "/preparer-voyage" },
           { name: "Meilleure assurance voyage Japon", url: "/comparatifs/meilleure-assurance-voyage-japon" },
         ]}
       />

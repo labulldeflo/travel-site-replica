@@ -30,7 +30,7 @@ const MeilleureBatterieExterneVoyage = () => {
         hideH1
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Équipement voyage", url: "/equipement-voyage" },
           { name: "Meilleure batterie externe voyage", url: "/comparatifs/meilleure-batterie-externe-voyage" },
         ]}
       />

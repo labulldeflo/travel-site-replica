@@ -72,7 +72,7 @@ const MeilleureEsimInternationale = () => {
         faqs={faqs}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Préparer son voyage", url: "/preparer-voyage" },
           { name: "Meilleure eSIM internationale", url: "/comparatifs/meilleure-esim-internationale" },
         ]}
       />
@@ -81,7 +81,7 @@ const MeilleureEsimInternationale = () => {
       <main className="flex-grow pt-24">
         <ArticleBreadcrumb
           items={[
-            { label: "Comparatifs", to: "/comparatifs" },
+            { label: "Préparer son voyage", to: "/preparer-voyage" },
             { label: "Meilleure eSIM internationale" },
           ]}
         />

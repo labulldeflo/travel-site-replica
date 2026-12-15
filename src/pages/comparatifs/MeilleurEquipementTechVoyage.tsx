@@ -43,7 +43,7 @@ const MeilleurEquipementTechVoyage = () => {
         hideH1
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Équipement voyage", url: "/equipement-voyage" },
           { name: "Équipement tech voyage", url: "/comparatifs/meilleur-equipement-tech-voyage" },
         ]}
       />

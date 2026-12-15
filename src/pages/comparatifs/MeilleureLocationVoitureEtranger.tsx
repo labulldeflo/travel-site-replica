@@ -72,7 +72,7 @@ const MeilleureLocationVoitureEtranger = () => {
         faqs={faqs}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Préparer son voyage", url: "/preparer-voyage" },
           { name: "Location voiture à l'étranger", url: "/comparatifs/meilleure-location-voiture-etranger" },
         ]}
       />
@@ -82,7 +82,7 @@ const MeilleureLocationVoitureEtranger = () => {
       <main className="flex-grow pt-24">
         <ArticleBreadcrumb
           items={[
-            { label: "Comparatifs", to: "/comparatifs" },
+            { label: "Préparer son voyage", to: "/preparer-voyage" },
             { label: "Location voiture à l'étranger" },
           ]}
         />

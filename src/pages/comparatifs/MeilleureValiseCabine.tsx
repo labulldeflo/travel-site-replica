@@ -28,7 +28,7 @@ const MeilleureValiseCabine = () => {
         hideH1
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Équipement voyage", url: "/equipement-voyage" },
           { name: "Meilleure valise cabine", url: "/comparatifs/meilleure-valise-cabine" },
         ]}
       />

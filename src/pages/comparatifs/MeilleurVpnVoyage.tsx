@@ -72,7 +72,7 @@ const MeilleurVpnVoyage = () => {
         faqs={faqs}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Préparer son voyage", url: "/preparer-voyage" },
           { name: "Meilleur VPN voyage", url: "/comparatifs/meilleur-vpn-voyage" },
         ]}
       />
@@ -82,7 +82,7 @@ const MeilleurVpnVoyage = () => {
       <main className="flex-grow pt-24">
         <ArticleBreadcrumb
           items={[
-            { label: "Comparatifs", to: "/comparatifs" },
+            { label: "Préparer son voyage", to: "/preparer-voyage" },
             { label: "Meilleur VPN voyage" },
           ]}
         />

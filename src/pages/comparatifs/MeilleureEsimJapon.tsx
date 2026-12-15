@@ -26,7 +26,7 @@ const MeilleureEsimJapon = () => {
         hideH1
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Préparer son voyage", url: "/preparer-voyage" },
           { name: "Meilleure eSIM Japon", url: "/comparatifs/meilleure-esim-japon" },
         ]}
       />

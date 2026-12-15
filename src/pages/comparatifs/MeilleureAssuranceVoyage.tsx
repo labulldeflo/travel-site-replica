@@ -57,7 +57,7 @@ const MeilleureAssuranceVoyage = () => {
         faqs={faqs}
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Préparer son voyage", url: "/preparer-voyage" },
           { name: "Meilleure assurance voyage", url: "/comparatifs/meilleure-assurance-voyage" },
         ]}
       />
@@ -66,7 +66,7 @@ const MeilleureAssuranceVoyage = () => {
       <main className="flex-grow pt-24">
         <ArticleBreadcrumb
           items={[
-            { label: "Comparatifs", to: "/comparatifs" },
+            { label: "Préparer son voyage", to: "/preparer-voyage" },
             { label: "Meilleure assurance voyage" },
           ]}
         />

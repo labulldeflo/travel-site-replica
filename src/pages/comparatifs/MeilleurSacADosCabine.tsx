@@ -28,7 +28,7 @@ const MeilleurSacADosCabine = () => {
         hideH1
         breadcrumbs={[
           { name: "Accueil", url: "/" },
-          { name: "Comparatifs", url: "/comparatifs" },
+          { name: "Équipement voyage", url: "/equipement-voyage" },
           { name: "Meilleur sac à dos cabine", url: "/comparatifs/meilleur-sac-a-dos-cabine" },
         ]}
       />
