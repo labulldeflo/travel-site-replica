@@ -116,7 +116,7 @@ try{
   assert.deepEqual(actual.external,expected.external,'external link or rel mismatch '+path);
   assert.ok(!actual.overflow,'horizontal overflow '+path);
   const faq=live.locator('button[aria-expanded="false"][data-state="closed"]').first();
-  if(await faq.count()&&await faq.isVisible()){await faq.click();assert.equal(await faq.getAttribute('aria-expanded'),'true');}
+  if(await faq.count()&&await faq.isVisible()){await faq.click();await live.waitForFunction(()=>document.querySelector('button[aria-expanded="true"][data-state="open"]')!==null,{}, {timeout:5000});}
   // Exercise an actual internal navigation, without contacting partner sites.
   const anchors=live.locator('#root a[href]:visible');
   let navigation=null;

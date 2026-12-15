@@ -336,7 +336,7 @@ const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
                     </Button>
 
                     <Button asChild variant="outline" className="h-auto py-4">
-                      <Link to="/meilleure-esim-internationale">
+                      <Link to="/comparatifs/meilleure-esim-internationale">
                         <Smartphone className="h-5 w-5 mr-2" />
                         eSIM internationale
                       </Link>
@@ -464,7 +464,7 @@ const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
                   <AffiliateWidget
                     title="eSIM internationale"
                     description="Restez connecté dès votre arrivée sans changer de carte SIM physique."
-                    link="/meilleure-esim-internationale"
+                    link="/comparatifs/meilleure-esim-internationale"
                     badge="Bon plan"
                     variant="card"
                   />

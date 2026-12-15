@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { MapPin, Clock, Star, Users, Camera, Utensils, Building } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -49,7 +50,8 @@ const TimorOriental = () => {
 
   return (
     <div className="min-h-screen">
-      <Header />
+      <SEO title="Voyage Timor oriental : guide et conseils pratiques" description="Préparez votre voyage : Timor oriental, destinations, itinéraires et conseils pratiques avec Cap sur le Monde." url="/destinations/timor-oriental" hideH1={true} />
+        <Header />
       
       <main className="pt-24">
         <section 

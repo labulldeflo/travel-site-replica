@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,7 +9,8 @@ import islandeImg from '@/assets/destinations/islande.jpg';
 
 const Islande = () => (
   <div className="min-h-screen">
-    <Header />
+    <SEO title="Voyage Islande : guide et conseils pratiques" description="Préparez votre voyage : Islande, destinations, itinéraires et conseils pratiques avec Cap sur le Monde." url="/destinations/islande" hideH1={true} />
+        <Header />
     <main className="pt-24">
       <section className="relative h-96 bg-cover bg-center" style={{ backgroundImage: `url(${islandeImg})` }}>
         <div className="absolute inset-0 bg-black/50"></div>

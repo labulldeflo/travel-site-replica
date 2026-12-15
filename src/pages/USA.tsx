@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { MapPin, Clock, Star, Users, Camera, Utensils, Building } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -87,7 +88,8 @@ const USA = () => {
 
   return (
     <div className="min-h-screen">
-      <Header />
+      <SEO title="Voyage États-Unis : guide et conseils pratiques" description="Préparez votre voyage : États-Unis, destinations, itinéraires et conseils pratiques avec Cap sur le Monde." url="/destinations/usa" hideH1={true} />
+        <Header />
       
       <main className="pt-24">
         {/* Hero Section */}
