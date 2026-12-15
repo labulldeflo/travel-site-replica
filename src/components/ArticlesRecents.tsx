@@ -10,7 +10,7 @@ const articles = [
     title: "Organiser un tour du monde avec un petit budget",
     description: "Les étapes clés pour planifier un tour du monde sans se ruiner : itinéraire, budget, billets et assurance.",
     image: tourMondeImg,
-    link: "/blog/organiser-tour-du-monde-budget",
+    link: "/blog/organiser-tour-monde-budget-limite",
     date: "2025",
   },
   {
