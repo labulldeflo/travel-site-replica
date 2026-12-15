@@ -278,7 +278,7 @@ const GuideSecurite = () => {
                 { label: "Guide Complet Thaïlande", url: "/guides/guide-complet-thailande" },
                 { label: "Tous nos guides de voyage", url: "/guides" },
                 { label: "Nos tests d'équipement voyage", url: "/tests" },
-                { label: "Organiser un tour du monde", url: "/blog/organiser-tour-du-monde-budget" },
+                { label: "Organiser un tour du monde", url: "/blog/organiser-tour-monde-budget-limite" },
               ].map((link, idx) => (
                 <Link key={idx} to={link.url} className="flex items-center gap-2 p-3 rounded-lg border border-border hover:border-ocean/40 hover:bg-background transition-all text-foreground hover:text-ocean">
                   <span className="text-ocean">→</span>

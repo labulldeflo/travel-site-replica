@@ -96,13 +96,19 @@ try{
   const faq=live.locator('button[aria-expanded="false"][data-state="closed"]').first();
   if(await faq.count()&&await faq.isVisible()){await faq.click();assert.equal(await faq.getAttribute('aria-expanded'),'true');}
   // Exercise an actual internal navigation, without contacting partner sites.
-  const navigation=await live.evaluate(()=>Array.from(document.querySelectorAll('#root a[href]')).map(a=>a.getAttribute('href')).find(h=>h&&h.startsWith('/')&&!h.startsWith('//')&&h!=='/'&&h!==location.pathname&&!/[?#]/.test(h)));
-  if(navigation&&knownRoutes.has(navigation)){
-   await live.locator('#root a[href='+JSON.stringify(navigation)+']').first().click({timeout:10000});
+  const anchors=live.locator('#root a[href]:visible');
+  let navigation=null;
+  for(let i=0;i<await anchors.count();i++){
+   const a=anchors.nth(i);const href=await a.getAttribute('href');
+   if(!href||href==='/'||href===path||!knownRoutes.has(href)||await a.getAttribute('target')==='_blank')continue;
+   navigation=href;
+   await a.click({timeout:15000});
    await live.waitForURL(u=>u.pathname===navigation,{timeout:15000});
    await live.waitForFunction(()=>document.querySelector('#root h1')&&document.querySelector('#root').innerText.length>100);
    console.log('NAV PASS '+path+' -> '+navigation);
+   break;
   }
+  assert.ok(navigation,'No visible internal navigation link '+path);
   assert.equal(errors.length,0,errors.join('; '));
   console.log('PILOT PASS '+path+' static HTML, mobile, refusal, external links; FAQ tested if present');
   await mobile.close();

@@ -272,7 +272,7 @@ const GuideVol = () => {
                 { label: "Transport au Vietnam", url: "/guides/transport-vietnam" },
                 { label: "Transport en Thaïlande", url: "/guides/transport-thailande" },
                 { label: "Nos destinations", url: "/destinations" },
-                { label: "Organiser un tour du monde", url: "/blog/organiser-tour-du-monde-budget" },
+                { label: "Organiser un tour du monde", url: "/blog/organiser-tour-monde-budget-limite" },
               ].map((link, idx) => (
                 <Link key={idx} to={link.url} className="flex items-center gap-2 p-3 rounded-lg border border-border hover:border-ocean/40 hover:bg-background transition-all text-foreground hover:text-ocean">
                   <span className="text-ocean">→</span>

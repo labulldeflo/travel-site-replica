@@ -248,8 +248,8 @@ const BonsPlansVols = () => {
                   { label: "Bons Plans Cartes SIM", url: "/bons-plans/cartes-sim" },
                   { label: "Guide Sécurité et Assurance", url: "/guides/securite" },
                   { label: "Meilleurs sites de réservation voyage", url: "/guides/meilleurs-sites-reserver-voyage" },
-                  { label: "Destinations Asie du Sud-Est", url: "/destinations/asie" },
-                  { label: "Destinations Europe", url: "/destinations/europe" },
+                  { label: "Destinations Asie du Sud-Est", url: "/destinations" },
+                  { label: "Destinations Europe", url: "/europe" },
                   { label: "Vietnam : guide complet", url: "/guides/guide-complet-vietnam" },
                   { label: "Thaïlande : guide complet", url: "/guides/guide-complet-thailande" },
                   { label: "Tous nos guides de voyage", url: "/guides" }

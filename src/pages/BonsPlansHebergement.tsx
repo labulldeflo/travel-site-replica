@@ -251,7 +251,7 @@ const BonsPlansHebergement = () => {
                   { label: "Budget Thaïlande détaillé", url: "/guides/budget-thailande" },
                   { label: "Budget Italie détaillé", url: "/guides/budget-italie" },
                   { label: "Budget Portugal détaillé", url: "/guides/budget-portugal" },
-                  { label: "Destinations Europe", url: "/destinations/europe" },
+                  { label: "Destinations Europe", url: "/europe" },
                   { label: "Tous nos guides de voyage", url: "/guides" }
                 ].map((link, idx) => (
                   <Link key={idx} to={link.url} className="flex items-center gap-2 p-3 rounded-lg border border-border hover:border-ocean/40 hover:bg-background transition-all text-foreground hover:text-ocean">

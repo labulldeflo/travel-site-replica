@@ -264,7 +264,7 @@ const GuideMeilleursSites = () => {
                 { label: "Guide Sécurité et Assurance", url: "/guides/securite" },
                 { label: "Guide Planification Voyage", url: "/guides/planification" },
                 { label: "Toutes nos destinations", url: "/destinations" },
-                { label: "Organiser un tour du monde", url: "/blog/organiser-tour-du-monde-budget" },
+                { label: "Organiser un tour du monde", url: "/blog/organiser-tour-monde-budget-limite" },
                 { label: "Nos tests d'équipement voyage", url: "/tests" },
               ].map((link, idx) => (
                 <Link key={idx} to={link.url} className="flex items-center gap-2 p-3 rounded-lg border border-border hover:border-ocean/40 hover:bg-background transition-all text-foreground hover:text-ocean">
