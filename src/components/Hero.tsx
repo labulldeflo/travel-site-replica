@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { BookOpen, MapPin } from "lucide-react";
-import heroImage from "@/assets/hero-coastal-travel.jpg";
+import heroImage from "@/assets/hero-coastal-travel.jpg?w=1600&format=webp&quality=78";
+import heroMobile from "@/assets/hero-coastal-travel.jpg?w=800&format=webp&quality=78";
 
 const Hero = () => {
   return (
@@ -9,12 +10,14 @@ const Hero = () => {
       <div className="absolute inset-0 z-0">
         <img
           src={heroImage}
+          srcSet={`${heroMobile} 800w, ${heroImage} 1600w`}
+          sizes="100vw"
           alt="Vue aérienne d'une côte turquoise avec plage et falaises"
           width={1920}
           height={1080}
           loading="eager"
           fetchPriority="high"
-          decoding="sync"
+          decoding="async"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>

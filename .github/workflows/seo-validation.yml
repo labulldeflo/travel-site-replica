@@ -56,6 +56,11 @@ jobs:
           SEO_LOT: ${{ matrix.lot }}
           PLAYWRIGHT_PATH: ${{ runner.temp }}/seo-browser/node_modules/playwright/index.mjs
         run: node scripts/prerender-pilot.mjs --integrate
+      - name: Measure mobile performance on commercial pilot pages
+        if: matrix.lot == 'commercial'
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/seo-browser/node_modules/playwright/index.mjs
+        run: node scripts/performance-audit.mjs
       - name: Save pilot HTML for inspection only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

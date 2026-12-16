@@ -11,7 +11,7 @@ import LoadingPage from "@/components/LoadingPage"; // Créer un composant simpl
 // --- 1. Définition des Composants Lazy-Loaded (Lazy Loading) ---
 
 // PAGES STATIQUES & GÉNÉRALES
-import Index from "./pages/Index";
+const Index = lazy(() => import("./pages/Index"));
 const Destinations = lazy(() => import("./pages/Destinations"));
 const Guides = lazy(() => import("./pages/Guides"));
 const Tests = lazy(() => import("./pages/Tests"));
@@ -893,18 +893,22 @@ const AppRoutes = () => {
 // --- Composant Principal ---
 const App = () => {
   useEffect(() => {
+    if (window.parent === window) return;
+    let frame = 0;
     const sendHeight = () => {
-      const height = document.documentElement.scrollHeight;
-      window.parent.postMessage({ type: "setHeight", height }, "*");
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        window.parent.postMessage({ type: "setHeight", height: document.documentElement.scrollHeight }, "*");
+      });
     };
-
-    sendHeight();
+    const observer = new ResizeObserver(sendHeight);
+    observer.observe(document.documentElement);
     window.addEventListener("resize", sendHeight);
-    const interval = setInterval(sendHeight, 1000);
-
+    sendHeight();
     return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", sendHeight);
-      clearInterval(interval);
     };
   }, []);
 
