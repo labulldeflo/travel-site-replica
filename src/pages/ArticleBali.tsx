@@ -83,7 +83,7 @@ const ArticleBali = () => {
       affiliateCountryCode="id"
       relatedArticles={[
         { title: "🏛️ Découvrir Java", url: "/destinations/indonesie/java" },
-        { title: "🐒 Explorer Bornéo", url: "/destinations/indonesie/borneo" }
+
       ]}
       destinationLink="/destinations/indonesie"
       ctaTitle="🇮🇩 Tout sur l'Indonésie"

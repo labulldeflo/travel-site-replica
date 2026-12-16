@@ -154,7 +154,7 @@ const ItineraireThailande10Jours = () => {
                 { label: "🇹🇭 Thaïlande", url: "/destinations/thailande" },
                 { label: "Bangkok", url: "/destinations/thailande/bangkok" },
                 { label: "Chiang Mai", url: "/destinations/thailande/chiang-mai" },
-                { label: "Îles du Sud", url: "/destinations/thailande/iles-sud-thailande" },
+                { label: "Îles du Sud", url: "/destinations/thailande/iles-sud" },
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">
                   {dest.label}

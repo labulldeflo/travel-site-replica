@@ -106,7 +106,7 @@ const GuideCompletMaroc = () => {
         { label: "Destination Fès", url: "/destinations/maroc/fes" },
         { label: "Destination Chefchaouen", url: "/destinations/maroc/chefchaouen" },
         { label: "Destination Sahara", url: "/destinations/maroc/sahara" },
-        { label: "Guide Complet Égypte", url: "/guides/guide-complet-egypte" },
+        { label: "Guide Complet Égypte", url: "/destinations/egypte" },
         { label: "Tous nos guides de voyage", url: "/guides" },
         { label: "Guide Sécurité pour voyageuses solo", url: "/guides/securite" }
       ]}

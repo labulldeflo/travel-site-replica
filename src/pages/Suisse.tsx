@@ -376,7 +376,7 @@ const Suisse = () => {
                 <Button variant="outline" asChild><Link to="/destinations/france">🇫🇷 France</Link></Button>
                 <Button variant="outline" asChild><Link to="/destinations/italie">🇮🇹 Italie</Link></Button>
                 <Button variant="outline" asChild><Link to="/destinations/autriche">🇦🇹 Autriche</Link></Button>
-                <Button variant="outline" asChild><Link to="/destinations/allemagne">🇩🇪 Allemagne</Link></Button>
+
                 <Button variant="outline" asChild><Link to="/destinations/islande">🇮🇸 Islande</Link></Button>
                 <Button variant="outline" asChild><Link to="/destinations/norvege">🇳🇴 Norvège</Link></Button>
                 <Button variant="outline" asChild><Link to="/europe">Toute l'Europe</Link></Button>

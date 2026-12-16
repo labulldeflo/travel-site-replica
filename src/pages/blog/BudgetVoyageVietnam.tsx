@@ -174,7 +174,7 @@ const BudgetVoyageVietnam = () => {
                 { label: "Hanoï", url: "/destinations/vietnam/hanoi" },
                 { label: "Hô Chi Minh", url: "/destinations/vietnam/ho-chi-minh" },
                 { label: "Hoi An", url: "/destinations/vietnam/hoi-an" },
-                { label: "Baie d'Ha Long", url: "/destinations/vietnam/ha-long" },
+                { label: "Baie d'Ha Long", url: "/destinations/vietnam/baie-d-halong" },
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">
                   {dest.label}

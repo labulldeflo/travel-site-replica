@@ -280,9 +280,9 @@ const ItineraireVietnam15Jours = () => {
               {[
                 { label: "🇻🇳 Vietnam", url: "/destinations/vietnam" },
                 { label: "Hanoï", url: "/destinations/vietnam/hanoi" },
-                { label: "Baie d'Ha Long", url: "/destinations/vietnam/ha-long" },
+                { label: "Baie d'Ha Long", url: "/destinations/vietnam/baie-d-halong" },
                 { label: "Hoi An", url: "/destinations/vietnam/hoi-an" },
-                { label: "Hué", url: "/destinations/vietnam/hue" },
+
                 { label: "Hô Chi Minh", url: "/destinations/vietnam/ho-chi-minh" },
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">

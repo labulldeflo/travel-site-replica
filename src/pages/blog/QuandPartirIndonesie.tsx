@@ -161,7 +161,7 @@ const QuandPartirIndonesie = () => {
                 { label: "🇮🇩 Indonésie", url: "/destinations/indonesie" },
                 { label: "Bali", url: "/destinations/indonesie/bali" },
                 { label: "Java", url: "/destinations/indonesie/java" },
-                { label: "Bornéo", url: "/destinations/indonesie/borneo" },
+
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">
                   {dest.label}

@@ -10,9 +10,9 @@ import SEO from '@/components/SEO';
 import tourMondeBudgetImg from '@/assets/blog/tour-monde-budget.jpg';
 import voyagerSeuleImg from '@/assets/blog/voyager-seule-50-ans.jpg';
 import roadTripEuropeImg from '@/assets/blog/road-trip-europe.jpg';
-import asieSudEstImg from '@/assets/blog/asie-sud-est-budget.jpg';
-import destinations2025Img from '@/assets/blog/destinations-2025.jpg';
-import checklistVoyageImg from '@/assets/blog/checklist-voyage.jpg';
+
+
+
 import vietnamImg from '@/assets/destinations/vietnam.jpg';
 import thailandeImg from '@/assets/destinations/thailande.jpg';
 import cambodgeImg from '@/assets/destinations/cambodge.jpg';
@@ -60,49 +60,15 @@ const Blog = () => {
     },
     {
       id: 3,
-      title: 'Road trip en Europe : 3 itinéraires inoubliables',
-      slug: 'road-trip-europe-itineraires',
-      excerpt: 'Parcourez l\'Europe en voiture avec nos 3 itinéraires testés et approuvés : côte adriatique, fjords norvégiens et route des châteaux.',
+      title: 'Road trip en Europe 2026',
+      slug: 'road-trip-europe-2026',
+      excerpt: 'Préparez votre itinéraire et vos étapes pour explorer l’Europe en voiture.',
       category: 'Road Trips & Aventures',
       image: roadTripEuropeImg,
       date: '2025-01-10',
       readTime: '10 min',
       featured: false
     },
-    {
-      id: 4,
-      title: 'Asie du Sud-Est : voyager pour moins de 30€ par jour',
-      slug: 'asie-sud-est-budget-30-euros',
-      excerpt: 'L\'Asie du Sud-Est reste la destination la plus abordable. Voici comment optimiser votre budget sans sacrifier le confort.',
-      category: 'Destinations abordables',
-      image: asieSudEstImg,
-      date: '2025-01-08',
-      readTime: '7 min',
-      featured: false
-    },
-    {
-      id: 5,
-      title: 'Mes 5 destinations coup de cœur pour 2025',
-      slug: 'destinations-coup-de-coeur-2025',
-      excerpt: 'Découvrez mes 5 destinations préférées pour cette année : authenticité, beauté et expériences inoubliables garanties.',
-      category: 'Inspiration Voyage',
-      image: destinations2025Img,
-      date: '2025-01-05',
-      readTime: '5 min',
-      featured: false
-    },
-    {
-      id: 6,
-      title: 'Check-list ultime pour préparer son voyage',
-      slug: 'checklist-preparer-voyage',
-      excerpt: 'Ne rien oublier avant le départ ! Notre check-list complète couvre tous les aspects de la préparation voyage.',
-      category: 'Organisation & Budget',
-      image: checklistVoyageImg,
-      date: '2025-01-03',
-      readTime: '6 min',
-      featured: false
-    },
-    // --- Vietnam ---
     {
       id: 7,
       title: 'Itinéraire Vietnam 10 Jours : Du Nord au Sud',

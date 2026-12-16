@@ -136,7 +136,7 @@ const QueFaireSapporo = () => {
             <div className="grid gap-2 sm:grid-cols-2">
               {[
                 { label: "Guide complet du Japon", url: "/blog/guide-complet-japon" },
-                { label: "Japon en hiver", url: "/blog/japon-en-hiver" },
+                { label: "Japon en hiver", url: "/blog/japon-hiver" },
                 { label: "Budget voyage Japon", url: "/blog/budget-voyage-japon" },
                 { label: "Comment se déplacer au Japon", url: "/blog/comment-se-deplacer-japon" },
               ].map((link, idx) => (

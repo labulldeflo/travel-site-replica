@@ -359,12 +359,9 @@ const Perou = () => {
               </p>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[
-                  { title: 'Guide complet Pérou 2025', icon: Building, desc: 'Organisation étape par étape : visa, hébergement, itinéraire, budget.', slug: 'guide-complet-perou' },
-                  { title: 'Budget détaillé Pérou', icon: Wallet, desc: 'Combien coûte un voyage au Pérou ? Tous les prix détaillés.', slug: 'budget-perou' },
-                  { title: 'Visiter le Machu Picchu', icon: MapPin, desc: 'Comment y aller, quand réserver, quel circuit choisir. Le guide ultime.', slug: 'machu-picchu-guide' },
-                  { title: 'Cuisine péruvienne', icon: Utensils, desc: 'Ceviche, lomo saltado, pisco sour : les plats à ne pas manquer.', slug: 'cuisine-perou' },
-                  { title: 'Pérou en famille', icon: Users, desc: 'Itinéraires adaptés aux enfants et conseils d\'altitude.', slug: 'perou-famille' },
-                  { title: 'Trekking au Pérou', icon: Camera, desc: 'Inca Trail, Ausangate, Salkantay : les plus beaux treks.', slug: 'trekking-perou' }
+                  { title: 'Le Pérou en 10 jours', icon: Building, desc: 'Préparer un itinéraire de dix jours.', url: '/blog/itineraire-perou-10-jours' },
+                  { title: 'Budget voyage au Pérou', icon: Wallet, desc: 'Estimer les dépenses du séjour.', url: '/blog/budget-voyage-perou' },
+                  { title: 'Visiter le Machu Picchu', icon: MapPin, desc: 'Préparer sa visite du site inca.', url: '/destinations/perou/machu-picchu' }
                 ].map((guide, index) => (
                   <Card key={index} className="group hover:shadow-elegant transition-all duration-300">
                     <CardHeader>
@@ -372,7 +369,7 @@ const Perou = () => {
                       <CardDescription>{guide.desc}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <Button className="w-full" asChild><Link to={`/guides/${guide.slug}`}>Lire le guide</Link></Button>
+                      <Button className="w-full" asChild><Link to={guide.url}>Lire le guide</Link></Button>
                     </CardContent>
                   </Card>
                 ))}

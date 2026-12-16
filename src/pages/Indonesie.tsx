@@ -161,9 +161,9 @@ const Indonesie = () => {
                             <Badge key={i} variant="outline" className="text-xs">{h}</Badge>
                           ))}
                         </div>
-                        <Button className="w-full" asChild>
+                        {city.slug !== "borneo" && (<Button className="w-full" asChild>
                           <Link to={`/destinations/indonesie/${city.slug}`}>Découvrir {city.name}</Link>
-                        </Button>
+                        </Button>)}
                       </div>
                     </CardContent>
                   </Card>

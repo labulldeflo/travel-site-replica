@@ -169,7 +169,7 @@ const QueFaireBangkok = () => {
 
           <div className="mt-10 p-6 bg-accent/30 rounded-lg border-l-4 border-ocean">
             <p className="text-lg text-foreground italic leading-relaxed">
-              Bangkok est une ville qui <strong>ne dort jamais</strong>. Entre les temples scintillants à l'aube et les rooftop bars jusqu'au petit matin, chaque heure offre une facette différente. Pour découvrir le reste de la <Link to="/destinations/thailande" className="text-ocean hover:underline font-medium">Thaïlande</Link>, continuez vers <Link to="/destinations/thailande/chiang-mai" className="text-ocean hover:underline font-medium">Chiang Mai</Link> au nord ou les <Link to="/destinations/thailande/iles-sud-thailande" className="text-ocean hover:underline font-medium">îles du sud</Link>.
+              Bangkok est une ville qui <strong>ne dort jamais</strong>. Entre les temples scintillants à l'aube et les rooftop bars jusqu'au petit matin, chaque heure offre une facette différente. Pour découvrir le reste de la <Link to="/destinations/thailande" className="text-ocean hover:underline font-medium">Thaïlande</Link>, continuez vers <Link to="/destinations/thailande/chiang-mai" className="text-ocean hover:underline font-medium">Chiang Mai</Link> au nord ou les <Link to="/destinations/thailande/iles-sud" className="text-ocean hover:underline font-medium">îles du sud</Link>.
             </p>
           </div>
 
@@ -202,7 +202,7 @@ const QueFaireBangkok = () => {
                 { label: "🇹🇭 Thaïlande", url: "/destinations/thailande" },
                 { label: "Bangkok", url: "/destinations/thailande/bangkok" },
                 { label: "Chiang Mai", url: "/destinations/thailande/chiang-mai" },
-                { label: "Îles du Sud", url: "/destinations/thailande/iles-sud-thailande" },
+                { label: "Îles du Sud", url: "/destinations/thailande/iles-sud" },
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">
                   {dest.label}

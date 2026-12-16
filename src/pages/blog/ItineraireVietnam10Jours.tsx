@@ -84,7 +84,7 @@ const ItineraireVietnam10Jours = () => {
             <Camera className="h-7 w-7 text-ocean" /> Jour 3-4 : Baie d'Ha Long, Merveille Naturelle
           </h2>
           <p>
-            Depuis Hanoï, rejoignez la <Link to="/destinations/vietnam/ha-long" className="text-ocean hover:underline font-medium">baie d'Ha Long</Link> (3h30 de route ou navette). Classée au <strong>patrimoine mondial de l'UNESCO</strong>, elle compte plus de 1 600 îlots karstiques émergeant d'eaux émeraude. Une croisière de <strong>2 jours / 1 nuit</strong> est le format idéal pour 10 jours.
+            Depuis Hanoï, rejoignez la <Link to="/destinations/vietnam/baie-d-halong" className="text-ocean hover:underline font-medium">baie d'Ha Long</Link> (3h30 de route ou navette). Classée au <strong>patrimoine mondial de l'UNESCO</strong>, elle compte plus de 1 600 îlots karstiques émergeant d'eaux émeraude. Une croisière de <strong>2 jours / 1 nuit</strong> est le format idéal pour 10 jours.
           </p>
           <h3 className="text-xl font-bold text-foreground mt-6">Conseils pour la croisière</h3>
           <ul>
@@ -201,9 +201,9 @@ const ItineraireVietnam10Jours = () => {
               {[
                 { label: "🇻🇳 Vietnam", url: "/destinations/vietnam" },
                 { label: "Hanoï", url: "/destinations/vietnam/hanoi" },
-                { label: "Baie d'Ha Long", url: "/destinations/vietnam/ha-long" },
+                { label: "Baie d'Ha Long", url: "/destinations/vietnam/baie-d-halong" },
                 { label: "Hoi An", url: "/destinations/vietnam/hoi-an" },
-                { label: "Huế", url: "/destinations/vietnam/hue" },
+
                 { label: "Hô Chi Minh", url: "/destinations/vietnam/ho-chi-minh" },
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">

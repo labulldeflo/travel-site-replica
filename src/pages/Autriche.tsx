@@ -170,9 +170,9 @@ const Autriche = () => {
                         <div className="flex flex-wrap gap-1">
                           {city.highlights.map((h, i) => (<Badge key={i} variant="outline" className="text-xs">{h}</Badge>))}
                         </div>
-                        <Button className="w-full" asChild>
+                        {!["hallstatt", "graz"].includes(city.slug) && (<Button className="w-full" asChild>
                           <Link to={`/destinations/autriche/${city.slug}`}>Découvrir {city.name}</Link>
-                        </Button>
+                        </Button>)}
                       </div>
                     </CardContent>
                   </Card>

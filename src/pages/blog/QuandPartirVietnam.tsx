@@ -62,7 +62,7 @@ const QuandPartirVietnam = () => {
           </h2>
           <p>Le Vietnam se divise en trois grandes zones climatiques :</p>
           <ul>
-            <li><strong>Le Nord</strong> (<Link to="/destinations/vietnam/hanoi" className="text-ocean hover:underline">Hanoï</Link>, <Link to="/destinations/vietnam/ha-long" className="text-ocean hover:underline">Ha Long</Link>, Sapa) : climat subtropical avec 4 saisons distinctes</li>
+            <li><strong>Le Nord</strong> (<Link to="/destinations/vietnam/hanoi" className="text-ocean hover:underline">Hanoï</Link>, <Link to="/destinations/vietnam/baie-d-halong" className="text-ocean hover:underline">Ha Long</Link>, Sapa) : climat subtropical avec 4 saisons distinctes</li>
             <li><strong>Le Centre</strong> (<Link to="/destinations/vietnam/hoi-an" className="text-ocean hover:underline">Hoi An</Link>, Huê, Danang) : climat tropical de transition, saison des typhons en automne</li>
             <li><strong>Le Sud</strong> (<Link to="/destinations/vietnam/ho-chi-minh" className="text-ocean hover:underline">Hô Chi Minh</Link>, delta du Mékong) : climat tropical avec saison sèche et saison humide</li>
           </ul>
@@ -167,8 +167,8 @@ const QuandPartirVietnam = () => {
                 { label: "Hanoï", url: "/destinations/vietnam/hanoi" },
                 { label: "Hô Chi Minh", url: "/destinations/vietnam/ho-chi-minh" },
                 { label: "Hoi An", url: "/destinations/vietnam/hoi-an" },
-                { label: "Huế", url: "/destinations/vietnam/hue" },
-                { label: "Baie d'Ha Long", url: "/destinations/vietnam/ha-long" },
+
+                { label: "Baie d'Ha Long", url: "/destinations/vietnam/baie-d-halong" },
               ].map((dest, idx) => (
                 <Link key={idx} to={dest.url} onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1 px-3 py-1.5 bg-background border border-border rounded-full text-sm hover:border-ocean hover:text-ocean transition-colors">
                   {dest.label}

@@ -177,7 +177,7 @@ const ExcursionsDepuisTokyo = () => {
               { to: "/blog/meilleures-activites-tokyo", label: "🎯 Meilleures activités à Tokyo" },
               { to: "/blog/que-faire-tokyo", label: "🏯 Que faire à Tokyo" },
               { to: "/blog/jr-pass-japon", label: "🎫 Guide JR Pass" },
-              { to: "/blog/comment-deplacer-japon", label: "🚅 Se déplacer au Japon" },
+              { to: "/blog/comment-se-deplacer-japon", label: "🚅 Se déplacer au Japon" },
               { to: "/blog/guide-complet-japon", label: "🇯🇵 Guide complet Japon" },
               { to: "/blog/itineraire-japon-7-jours", label: "📋 Itinéraire 7 jours" },
             ].map((link, i) => (
