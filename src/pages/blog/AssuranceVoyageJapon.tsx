@@ -165,7 +165,7 @@ const AssuranceVoyageJapon = () => {
 
           {/* CTA principal */}
           <div className="not-prose my-8 text-center">
-            <Button size="lg" className="bg-ocean hover:bg-ocean/90 text-base px-8" asChild>
+            <Button size="lg" className="bg-ocean hover:bg-ocean/90 text-base max-w-full h-auto min-h-11 whitespace-normal px-4 py-3 sm:px-8" asChild>
               <a href="https://www.chapkadirecte.com" target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-2">
                 Comparer les assurances voyage pour le Japon <ArrowRight className="h-4 w-4" />
               </a>
@@ -236,10 +236,10 @@ const AssuranceVoyageJapon = () => {
 
           {/* Boutons de navigation */}
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <Button asChild className="flex-1 bg-ocean hover:bg-ocean/90">
+            <Button asChild className="flex-1 whitespace-normal h-auto min-h-11 bg-ocean hover:bg-ocean/90">
               <Link to="/destinations/japon" onClick={() => window.scrollTo(0, 0)}>Découvrir le Japon</Link>
             </Button>
-            <Button asChild variant="outline" className="flex-1">
+            <Button asChild variant="outline" className="flex-1 whitespace-normal h-auto min-h-11">
               <Link to="/blog" onClick={() => window.scrollTo(0, 0)}>Retour au blog</Link>
             </Button>
           </div>
